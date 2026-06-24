@@ -1,0 +1,592 @@
+/* =====================================================
+   Estilos del módulo principal de gestión de cargas
+   ===================================================== */
+
+/* Layout en cuadricula de toda la aplicación */
+.app-layout {
+  display: grid;
+  grid-template-rows: 52px 56px 1fr;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--fuente-principal);
+}
+
+/* ── Navbar superior ── */
+.navbar {
+  background: var(--azul-oscuro);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  z-index: 100;
+}
+
+.navbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.navbar-icono { font-size: 20px; }
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  &:hover { background: rgba(255,255,255,0.1); color: white; }
+  &.activo, &.nav-link--activo {
+    background: rgba(255,255,255,0.18);
+    color: white;
+  }
+}
+
+.navbar-usuario {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.usuario-badge {
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7);
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--fuente-principal);
+  transition: all 0.2s;
+  &:hover { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.5); }
+}
+
+/* ── Barra de configuracion del camion ── */
+.barra-camion {
+  background: white;
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.barra-camion-izq, .barra-camion-der {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modo-grupo {
+  display: flex;
+  gap: 14px;
+}
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  input { cursor: pointer; accent-color: var(--azul-claro); }
+}
+
+.camion-dims {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--texto-secundario);
+  }
+}
+.dims-label { font-weight: 600; color: var(--texto-principal); }
+
+.dim-input {
+  width: 62px !important;
+  padding: 5px 8px !important;
+  font-size: 13px;
+  height: 32px;
+}
+
+.btn--sm { padding: 5px 12px; font-size: 12px; }
+.btn--acento { background: var(--acento); color: white; }
+.btn--acento:hover:not(:disabled) { background: var(--acento-hover); }
+.btn--peligro { background: #C62828; color: white; }
+.btn--peligro:hover:not(:disabled) { background: #B71C1C; }
+
+.volumen-info {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+  strong { color: var(--azul-oscuro); }
+}
+
+/* ── Cuerpo principal: 3 columnas ── */
+.cuerpo-principal {
+  display: grid;
+  grid-template-columns: 300px 1fr 240px;
+  overflow: hidden;
+}
+
+/* ── Panel de paquetes (izquierda) ── */
+.panel-paquetes {
+  background: white;
+  border-right: 1px solid var(--borde);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-cabecera {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--borde);
+}
+.buscador { flex: 1; }
+.btn-nuevo { white-space: nowrap; padding: 7px 12px; }
+
+/* Formulario de creacion de paquete */
+.formulario-paquete {
+  padding: 12px;
+  border-bottom: 1px solid var(--borde);
+  background: #F8FAFB;
+  font-size: 13px;
+}
+.form-titulo {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--texto-principal);
+  margin-bottom: 10px;
+}
+.campo-etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.form-fila {
+  margin-bottom: 8px;
+  .input { height: 34px; font-size: 12px; }
+}
+.form-fila--3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  .input { padding: 5px 7px !important; }
+}
+.form-fila--2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tipo-selector {
+  display: flex;
+  gap: 6px;
+}
+.tipo-btn {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--fuente-principal);
+  transition: all 0.15s;
+  &.activo {
+    border-color: var(--azul-claro);
+    background: #E3F2FD;
+    color: var(--azul-oscuro);
+    font-weight: 600;
+  }
+  &:hover:not(.activo) { background: var(--fondo-gris); }
+}
+.form-acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  .btn { flex: 1; justify-content: center; font-size: 12px; }
+}
+
+/* Lista de tarjetas de paquetes */
+.lista-paquetes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tarjeta-paquete {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: all 0.15s;
+  overflow: hidden;
+  background: white;
+  user-select: none;
+
+  &:hover { border-color: #90CAF9; background: #F5F9FF; }
+  &.seleccionado { border-color: var(--azul-claro); background: #E3F2FD; box-shadow: 0 0 0 2px rgba(25,118,210,0.15); }
+  &.en-camion { border-color: #81C784; }
+}
+
+.paquete-color-bar {
+  width: 4px;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+.paquete-info {
+  flex: 1;
+  padding: 8px 10px;
+}
+.paquete-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-principal);
+}
+.paquete-dims {
+  font-size: 11px;
+  color: var(--texto-secundario);
+  margin-top: 2px;
+}
+.paquete-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 10px;
+  gap: 4px;
+}
+.paquete-id {
+  font-size: 11px;
+  color: #90A4AE;
+  font-weight: 600;
+}
+.paquete-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2E7D32;
+  background: #E8F5E9;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.lista-vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── Panel visor 3D (centro) ── */
+.panel-visor {
+  background: #B0BEC5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #CFD8DC 0%, #90A4AE 100%);
+}
+
+.visor-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visor-mensaje {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #546E7A;
+
+  p { font-size: 16px; font-weight: 600; }
+  .visor-sub { font-size: 13px; font-weight: 400; strong { color: var(--azul-oscuro); } }
+  .btn { margin-top: 4px; }
+}
+
+/* Barra de ocupacion en la parte inferior del visor */
+.barra-ocupacion {
+  background: rgba(0,0,0,0.25);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(4px);
+}
+.barra-ocup-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.barra-ocup-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.barra-ocup-fill {
+  height: 100%;
+  background: var(--azul-claro);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  &.barra-alta { background: #FF6F00; }
+}
+
+/* ── Panel detalle (derecha) ── */
+.panel-detalle {
+  background: white;
+  border-left: 1px solid var(--borde);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.detalle-vacio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.detalle-contenido {
+  padding: 16px;
+}
+
+.detalle-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  h3 { font-size: 15px; font-weight: 700; color: var(--texto-principal); }
+  .detalle-tipo { font-size: 11px; color: var(--texto-secundario); }
+}
+.detalle-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.detalle-campo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--fondo-gris);
+  font-size: 13px;
+}
+.campo-clave { color: var(--texto-secundario); }
+.campo-valor { font-weight: 600; color: var(--texto-principal); }
+.estado-cargado { color: #2E7D32; }
+
+.detalle-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  .btn { justify-content: center; width: 100%; }
+}
+
+/* ── Stats del visor ── */
+.visor-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.stat-card {
+  background: white;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stat-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.5px;
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Centro del visor con SVG del camion */
+.visor-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.visor-camion-svg {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+  svg { width: 100%; height: auto; display: block; }
+}
+
+.visor-acciones {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-grande {
+  padding: 10px 22px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Boton de accion rapida (duplicar) en la tarjeta */
+.paquete-acciones-rapidas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px 10px;
+  gap: 4px;
+}
+
+.btn-rapido {
+  background: none;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 3px 5px;
+  cursor: pointer;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  &:hover {
+    background: #E3F2FD;
+    color: var(--azul-claro);
+    border-color: #90CAF9;
+  }
+}
+
+/* Posicion calculada por el algoritmo */
+.pos-badge {
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+  color: var(--azul-claro);
+  background: #E3F2FD;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Volumen info en la barra superior */
+.volumen-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 11px;
+  color: var(--texto-secundario);
+  gap: 1px;
+  strong { color: var(--azul-oscuro); }
+}
+
+/* Selector de cantidad x2/x3/x4 en tarjeta de paquete */
+.cantidad-selector {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.cant-btn {
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--fuente-principal);
+  border: 1px solid var(--borde);
+  border-radius: 3px;
+  background: white;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: var(--acento);
+    color: white;
+    border-color: var(--acento);
+  }
+}

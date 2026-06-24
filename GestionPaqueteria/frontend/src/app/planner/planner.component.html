@@ -1,0 +1,101 @@
+<div class="planner-layout">
+
+  <header class="navbar">
+    <div class="navbar-marca">
+      <span class="navbar-titulo">LoadSafe</span>
+    </div>
+    <nav class="navbar-nav">
+      <a routerLink="/cargas" class="nav-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        Cargas 3D
+      </a>
+      <a routerLink="/planner" routerLinkActive="activo" class="nav-link nav-link--activo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41"/>
+        </svg>
+        Planner 3D
+      </a>
+    </nav>
+    <div class="navbar-usuario">
+      <span class="usuario-badge">{{ nombreUsuario | uppercase }}</span>
+      <button class="btn-logout" (click)="cerrarSesion()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <div class="planner-cuerpo">
+
+    <!-- Panel lateral de controles -->
+    <aside class="panel-controles">
+
+      <div class="ctrl-seccion">
+        <h4 class="ctrl-titulo">Dimensiones camión</h4>
+        <div class="ctrl-campo">
+          <label>Largo (m)</label>
+          <input type="number" class="ctrl-input" [(ngModel)]="largo" min="4" max="20" step="0.5" />
+        </div>
+        <div class="ctrl-campo">
+          <label>Ancho (m)</label>
+          <input type="number" class="ctrl-input" [(ngModel)]="ancho" min="1" max="4" step="0.1" />
+        </div>
+        <div class="ctrl-campo">
+          <label>Alto (m)</label>
+          <input type="number" class="ctrl-input" [(ngModel)]="alto" min="1" max="4" step="0.1" />
+        </div>
+        <button class="ctrl-btn-update" (click)="rebuildTruck()">
+          Actualizar camión
+        </button>
+      </div>
+
+      <div class="ctrl-seccion">
+        <h4 class="ctrl-titulo">Vista</h4>
+        <div class="ctrl-botones">
+          <button class="ctrl-btn" (click)="vistaPerspectiva()">Perspectiva</button>
+          <button class="ctrl-btn" (click)="vistaFrontal()">Frontal</button>
+          <button class="ctrl-btn" (click)="vistaLateral()">Lateral</button>
+          <button class="ctrl-btn" (click)="vistaArriba()">Superior</button>
+        </div>
+      </div>
+
+      <div class="ctrl-seccion">
+        <h4 class="ctrl-titulo">Opciones</h4>
+        <label class="toggle-label">
+          <input type="checkbox" [(ngModel)]="mostrarRejilla" (change)="toggleRejilla()" />
+          Rejilla de suelo
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" [(ngModel)]="mostrarEjes" (change)="toggleEjes()" />
+          Ejes de coordenadas
+        </label>
+      </div>
+
+      <div class="ctrl-seccion">
+        <h4 class="ctrl-titulo">Controles</h4>
+        <p class="ctrl-ayuda"><strong>Arrastrar</strong> — orbitar cámara</p>
+        <p class="ctrl-ayuda"><strong>Rueda</strong> — zoom</p>
+      </div>
+
+      <a routerLink="/cargas" class="btn-volver">← Volver a Cargas</a>
+
+    </aside>
+
+    <!-- Canvas 3D -->
+    <div class="canvas-contenedor">
+      <canvas #canvas3d></canvas>
+      <div class="canvas-hint" *ngIf="mostrarHint">
+        Arrastra para orbitar · Rueda para zoom
+        <button class="hint-cerrar" (click)="mostrarHint = false">✕</button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,237 @@
+/* =====================================================
+   Planner 3D - layout y estilos del visor interactivo
+   ===================================================== */
+
+.planner-layout {
+  display: grid;
+  grid-template-rows: 52px 1fr;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--fuente-principal);
+}
+
+/* Navbar (copiamos los estilos de cargas para mantener consistencia visual) */
+.navbar {
+  background: var(--azul-oscuro);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  z-index: 100;
+}
+.navbar-marca {
+  display: flex; align-items: center; gap: 10px;
+  color: white; font-weight: 700; font-size: 15px;
+  font-family: 'Barlow Condensed', sans-serif;
+  white-space: nowrap;
+}
+.navbar-icono { font-size: 20px; }
+.navbar-nav { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+.nav-link {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.75); text-decoration: none;
+  font-size: 13px; font-weight: 500; transition: background 0.2s, color 0.2s;
+  &:hover { background: rgba(255,255,255,0.1); color: white; }
+  &.activo, &.nav-link--activo { background: rgba(255,255,255,0.18); color: white; }
+}
+.navbar-usuario { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.usuario-badge {
+  background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);
+  padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+}
+.btn-logout {
+  display: flex; align-items: center; gap: 5px;
+  background: none; border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7); padding: 5px 12px; border-radius: 4px;
+  font-size: 12px; cursor: pointer; font-family: var(--fuente-principal); transition: all 0.2s;
+  &:hover { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.5); }
+}
+
+/* Cuerpo principal: panel lateral + canvas ── */
+.planner-cuerpo {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  overflow: hidden;
+}
+
+/* Panel de controles laterales ── */
+.panel-controles {
+  background: white;
+  border-right: 1px solid var(--borde);
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ctrl-seccion {
+  margin-bottom: 18px;
+}
+
+.ctrl-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--fondo-gris);
+}
+
+.ctrl-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  padding: 7px 8px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--fuente-principal);
+  color: var(--texto-principal);
+  transition: all 0.15s;
+  font-weight: 500;
+  &:hover { background: var(--fondo-gris); border-color: #90CAF9; }
+  &.activo { background: #E3F2FD; border-color: var(--azul-claro); color: var(--azul-oscuro); font-weight: 600; }
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 5px 0;
+  color: var(--texto-principal);
+  input { accent-color: var(--azul-claro); cursor: pointer; }
+}
+
+/* Filas de informacion del camion */
+.info-fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--fondo-gris);
+  &:last-child { border-bottom: none; }
+}
+.info-clave { color: var(--texto-secundario); }
+.info-val { font-weight: 600; color: var(--texto-principal); }
+
+/* Texto de ayuda de controles */
+.ctrl-ayuda {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+/* Boton de volver */
+.btn-volver {
+  display: block;
+  margin-top: auto;
+  padding: 9px 14px;
+  background: var(--fondo-gris);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-principal);
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s;
+  &:hover { background: var(--borde); }
+}
+
+/* ── Canvas Three.js ── */
+.canvas-contenedor {
+  position: relative;
+  background: #D0E4EF;
+  overflow: hidden;
+  cursor: grab; background: #D0E4EF;
+  &:active { cursor: grabbing; }
+}
+
+canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Hint de controles superpuesto */
+.canvas-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255,255,255,0.9);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+.hint-cerrar {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+  line-height: 1;
+  &:hover { color: white; }
+}
+
+/* Campos de dimensiones del camion */
+.ctrl-campo {
+  margin-bottom: 8px;
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 3px;
+  }
+}
+.ctrl-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  font-family: var(--fuente-principal);
+  font-size: 13px;
+  color: var(--texto-principal);
+  background: var(--fondo-claro);
+  outline: none;
+  &:focus { border-color: var(--azul-claro); }
+}
+.ctrl-btn-update {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: var(--azul-principal);
+  color: white;
+  border: none;
+  border-radius: var(--radio);
+  font-family: var(--fuente-principal);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  &:hover { background: var(--azul-hover); }
+}

@@ -1,0 +1,236 @@
+/* ── Login — estilo oscuro azulado, inspirado en la referencia ── */
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-principal);
+  position: relative;
+  overflow: hidden;
+
+  /* Fondo degradado con ondas en capas, igual que la referencia */
+  background: linear-gradient(135deg, #0D2B6E 0%, #1448B0 40%, #1565C0 65%, #1A7BD4 100%);
+}
+
+/* Ondas decorativas de fondo (SVG inline como pseudo-elementos) */
+.login-wrap::before,
+.login-wrap::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.045);
+  pointer-events: none;
+}
+.login-wrap::before {
+  width: 700px; height: 700px;
+  bottom: -200px; left: -180px;
+}
+.login-wrap::after {
+  width: 500px; height: 500px;
+  top: -120px; right: -100px;
+  background: rgba(255,255,255,0.035);
+}
+
+/* Ondas extra con spans decorativos */
+.onda {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255,255,255,0.03);
+  &--1 { width: 400px; height: 400px; bottom: 10%; right: 10%; }
+  &--2 { width: 280px; height: 280px; top: 15%;  left: 8%; }
+  &--3 { width: 180px; height: 180px; bottom: 30%; left: 30%; background: rgba(255,255,255,0.025); }
+}
+
+/* Tarjeta central */
+.login-box {
+  position: relative;
+  z-index: 10;
+  width: 400px;
+  padding: 44px 38px 36px;
+  background: rgba(15, 40, 100, 0.72);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 14px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* Cabecera */
+.login-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.login-app-nombre {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+
+.login-head h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.login-subtitulo {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Campos */
+.campo {
+  margin-bottom: 14px;
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+}
+
+/* Wrapper del input con icono izquierdo */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icono {
+  position: absolute;
+  left: 13px;
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  pointer-events: none;
+}
+
+.campo input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 40px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  font-family: var(--fuente-principal);
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:focus {
+    border-color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.14);
+  }
+  &::placeholder { color: rgba(255,255,255,0.3); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+/* Botón ojo dentro del campo contraseña */
+.pwd-wrap {
+  position: relative;
+  input { padding-right: 44px; }
+}
+
+.ojo {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  padding: 2px;
+  transition: color 0.15s;
+  &:hover { color: rgba(255,255,255,0.8); }
+}
+
+/* Mensaje de error */
+.error {
+  font-size: 13px;
+  color: #FCA5A5;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 6px;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+}
+
+/* Botón LOGIN */
+.btn-entrar {
+  width: 100%;
+  height: 48px;
+  background: #2979FF;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--fuente-principal);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.15s, box-shadow 0.15s;
+
+  &:hover:not(:disabled) {
+    background: #448AFF;
+    box-shadow: 0 4px 20px rgba(41,121,255,0.45);
+  }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spin {
+  display: inline-block;
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: giro 0.65s linear infinite;
+}
+
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* Nota de credenciales */
+.credenciales-nota {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+
+  code {
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+  }
+}

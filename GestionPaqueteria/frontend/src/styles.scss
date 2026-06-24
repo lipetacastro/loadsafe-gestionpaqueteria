@@ -1,0 +1,84 @@
+:root {
+  --azul-principal: #1565C0;
+  --azul-oscuro: #0D47A1;
+  --azul-claro: #1976D2;
+  --azul-hover: #1E88E5;
+  --acento: #FF6F00;
+  --acento-hover: #F57C00;
+  --fondo-claro: #F0F4F8;
+  --fondo-gris: #E8ECEF;
+  --blanco: #FFFFFF;
+  --texto-principal: #1A2332;
+  --texto-secundario: #546E7A;
+  --borde: #CFD8DC;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --sombra-fuerte: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --radio: 6px;
+  --fuente-principal: 'Barlow', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--fuente-principal);
+  font-size: 14px;
+  color: var(--texto-principal);
+  background-color: var(--fondo-claro);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--fondo-gris); }
+::-webkit-scrollbar-thumb { background: var(--azul-claro); border-radius: 3px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.35s ease forwards; }
+
+/* Botones globales reutilizables */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radio);
+  font-family: var(--fuente-principal);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+  &:active { transform: scale(0.97); }
+  &--primario { background: var(--azul-principal); color: var(--blanco); }
+  &--primario:hover { background: var(--azul-hover); }
+  &--secundario { background: var(--fondo-gris); color: var(--texto-principal); border: 1px solid var(--borde); }
+  &--secundario:hover { background: var(--borde); }
+  &--acento { background: var(--acento); color: var(--blanco); }
+  &--acento:hover { background: var(--acento-hover); }
+  &--peligro { background: #C62828; color: var(--blanco); }
+  &--peligro:hover { background: #B71C1C; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+}
+
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  font-family: var(--fuente-principal);
+  font-size: 13px;
+  color: var(--texto-principal);
+  background: var(--blanco);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  &:focus { border-color: var(--azul-claro); box-shadow: 0 0 0 3px rgba(25,118,210,0.15); }
+  &::placeholder { color: #B0BEC5; }
+}

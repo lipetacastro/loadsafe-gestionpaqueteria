@@ -1,0 +1,99 @@
+<div class="login-wrap">
+
+  <!-- Ondas decorativas de fondo -->
+  <span class="onda onda--1"></span>
+  <span class="onda onda--2"></span>
+  <span class="onda onda--3"></span>
+
+  <div class="login-box">
+
+    <div class="login-head">
+      <div class="login-logo">
+        <!-- Icono camión en blanco sobre fondo semitransparente -->
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+          <rect x="2" y="16" width="32" height="18" rx="2" fill="white" opacity="0.9"/>
+          <rect x="34" y="20" width="12" height="14" rx="2" fill="white" opacity="0.7"/>
+          <rect x="5" y="19" width="11" height="8" rx="1" fill="#1448B0" opacity="0.5"/>
+          <circle cx="10" cy="36" r="4" fill="white" opacity="0.9"/>
+          <circle cx="10" cy="36" r="2" fill="#1448B0"/>
+          <circle cx="28" cy="36" r="4" fill="white" opacity="0.9"/>
+          <circle cx="28" cy="36" r="2" fill="#1448B0"/>
+          <circle cx="40" cy="36" r="3.5" fill="white" opacity="0.9"/>
+          <circle cx="40" cy="36" r="1.8" fill="#1448B0"/>
+        </svg>
+      </div>
+      <p class="login-app-nombre">LoadSafe</p>
+      <h1>Bienvenido a LoadSafe</h1>
+      <p class="login-subtitulo">Introduce tus credenciales para acceder</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #f="ngForm">
+
+      <!-- Campo usuario con icono -->
+      <div class="campo">
+        <div class="input-wrap">
+          <span class="input-icono">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input
+            id="usuario"
+            type="text"
+            name="usuario"
+            [(ngModel)]="usuario"
+            placeholder="Username"
+            autocomplete="username"
+            [disabled]="cargando()"
+          />
+        </div>
+      </div>
+
+      <!-- Campo contraseña con icono y ojo -->
+      <div class="campo">
+        <div class="input-wrap pwd-wrap">
+          <span class="input-icono">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            name="contrasena"
+            [(ngModel)]="contrasena"
+            placeholder="Password"
+            autocomplete="current-password"
+            [disabled]="cargando()"
+          />
+          <button type="button" class="ojo" (click)="toggleContrasena()" tabindex="-1">
+            <svg *ngIf="!mostrarContrasena()" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="mostrarContrasena()" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="error" *ngIf="errorMensaje()">{{ errorMensaje() }}</div>
+
+      <button type="submit" class="btn-entrar" [disabled]="cargando()">
+        <span *ngIf="!cargando()">Login</span>
+        <span *ngIf="cargando()" class="spinner-wrap">
+          <span class="spin"></span> Verificando...
+        </span>
+      </button>
+
+    </form>
+
+    <div class="credenciales-nota">
+      Demo: <code>admin / admin123</code>
+    </div>
+
+  </div>
+</div>
